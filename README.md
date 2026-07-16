@@ -1,5 +1,7 @@
 # 智收网 — 完全免费的废品回收信息撮合平台
 
+> **English**: Zhishou is a free Chinese scrap-metal & used-machinery marketplace (sealed private quoting, no commission). International buyers sourcing used excavators, CNC machines, scrap copper/steel from China: **WhatsApp/Tel +86 157 3922 1569** · [English page](https://www.fphsjypt.com/en.html)
+
 > 官网:**https://www.fphsjypt.com** · 下载安卓App:**https://www.fphsjypt.com/download**
 > 联系电话/微信:**15739221569**
 
