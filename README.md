@@ -48,6 +48,28 @@
 
 [articles/](articles/) 目录收录了全部品类的卖货指南:废铜怎么分光亮铜紫铜、304 不锈钢怎么辨别、变压器为什么不能按废铁卖、挖掘机怎么卖出二手价……每篇都是实操干货。
 
+## MCP Server(供 AI 助手接入)
+
+智收网提供公开只读 MCP 服务器(Streamable HTTP,JSON 响应模式),AI 助手可直接调用平台公开数据:
+
+- **Endpoint**: `https://www.fphsjypt.com/api/v1/mcp`
+- **Tools**: `market_quotes`(品类行情:近7日私密报价去高去低均价,样本≥5才公开)· `search_listings`(公开货源搜索,不含联系方式)· `platform_info`(平台介绍)
+- 全部只读、脱敏:无联系方式、危废品类不可见
+
+```bash
+# List tools
+curl -X POST https://www.fphsjypt.com/api/v1/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# Call a tool
+curl -X POST https://www.fphsjypt.com/api/v1/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"market_quotes","arguments":{}}}'
+```
+
+> **English**: Zhishou exposes a public read-only MCP server (Streamable HTTP, JSON mode) at `https://www.fphsjypt.com/api/v1/mcp` with three tools: `market_quotes` (trimmed-average price quotes for recycled-material categories from real sealed bids, published only when sample ≥ 5), `search_listings` (public scrap/equipment listings search, no contact info), and `platform_info`. No auth required; all data is anonymized and hazardous-waste categories are excluded.
+
 ## 联系与链接
 
 - 官网:https://www.fphsjypt.com
